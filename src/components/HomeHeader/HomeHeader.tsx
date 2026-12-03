@@ -72,9 +72,9 @@ function Clock() {
   const { getLMST, ls, year } = useCurrentTime();
   const { hour, min, sec } = getLMST();
 
-  const roundedLs =
-    Math.round(ls * Math.pow(10, SIGNIFICANT_DIGITS_LS)) /
-    Math.pow(10, SIGNIFICANT_DIGITS_LS);
+  // toFixed keeps trailing zeros so the clock always shows the same number of
+  // decimal places instead of jumping between e.g. 123.4567 and 123.45
+  const roundedLs = ls.toFixed(SIGNIFICANT_DIGITS_LS);
 
   const isWideScreen = useMediaQuery("(min-width:420px)");
   const cssValues = isWideScreen ? largeCssValues : smallCssValues;
